@@ -39,7 +39,7 @@ Proyek ini tidak memerlukan proses compile atau dependensi server backend komple
 
 1. **Clone repositori ini:**
    ```bash
-   git clone https://github.com/{username-anda}/portal-ti-basarnas-cilacap.git
+   git clone https://github.com/christeperferdiyanto571/portal-ti-basarnas-cilacap.git
    ```
 2. **Buka direktori folder proyek:**
    ```bash
