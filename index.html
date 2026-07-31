@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal TI Terpadu - Kantor SAR Kelas B Cilacap (BASARNAS)</title>
+    <meta name="description" content="Sistem Informasi Terpadu Kantor Pencarian dan Pertolongan Kelas B Cilacap: Manajemen Aset TI, Helpdesk, Monitoring NMS, Web-GIS Operasi SAR, Buku Saku SOP, dan Presentasi Magang.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome & Lucide Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Leaflet CSS & JS for Web-GIS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.2/dist/chart.umd.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-basarnas-clean">
+    <!-- TOP HEADER / BRANDING -->
+    <header class="app-header">
+        <div class="header-brand">
+            <div class="brand-badge">
+                <i class="fa-solid fa-life-ring brand-icon"></i>
+            </div>
+            <div class="brand-titles">
+                <div class="brand-subtitle">REPUBLIK INDONESIA</div>
+                <h1 class="brand-main">PORTAL TI TERPADU BASARNAS CILACAP</h1>
+                <div class="brand-desc">Kantor Pencarian dan Pertolongan Kelas B Cilacap &bull; Dukungan TI &amp; Komunikasi</div>
+            </div>
+        </div>
+
+        <div class="header-controls">
+            <!-- Siaga State Toggle -->
+            <div class="status-pill normal" id="btn-toggle-siaga" title="Klik untuk mengubah status kesiagaan & tes sirene audio">
+                <span class="status-dot"></span>
+                <span class="status-text" id="label-siaga">SIAGA 24 JAM : NORMAL</span>
+                <i class="fa-solid fa-volume-high audio-icon" title="Dilengkapi Audio Kedaruratan"></i>
+            </div>
+
+            <!-- Realtime Digital Clock -->
+            <div class="clock-display" title="Waktu Standar Indonesia Bagian Barat (WIB)">
+                <i class="fa-regular fa-clock clock-icon"></i>
+                <span id="digital-clock">00:00:00</span> <span class="clock-tz">WIB</span>
+            </div>
+
+            <!-- Profile Info -->
+            <div class="admin-profile">
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div class="admin-meta">
+                    <div class="admin-name">Admin TI Magang</div>
+                    <div class="admin-role">Bidang TI &amp; Komunikasi</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN APP WRAPPER -->
+    <div class="app-container">
+        
+        <!-- SIDEBAR NAVIGATION (7 MODUL MAGANG) -->
+        <aside class="sidebar">
+            <div class="nav-section-label">MODUL UTAMA TI</div>
+            <nav class="nav-list">
+                <button class="nav-item active" data-target="dashboard">
+                    <i class="fa-solid fa-chart-line nav-icon"></i>
+                    <span class="nav-label">Dashboard TI</span>
+                    <span class="nav-badge live">Live</span>
+                </button>
+                
+                <button class="nav-item" data-target="assets">
+                    <i class="fa-solid fa-boxes-stacked nav-icon"></i>
+                    <span class="nav-label">E-Asset (Inventaris)</span>
+                    <span class="nav-badge count" id="badge-asset-count">10</span>
+                </button>
+                
+                <button class="nav-item" data-target="helpdesk">
+                    <i class="fa-solid fa-headset nav-icon"></i>
+                    <span class="nav-label">Helpdesk &amp; Tiket</span>
+                    <span class="nav-badge warn" id="badge-ticket-count">1</span>
+                </button>
+                
+                <button class="nav-item" data-target="nms">
+                    <i class="fa-solid fa-network-wired nav-icon"></i>
+                    <span class="nav-label">NMS &amp; Topologi</span>
+                    <span class="nav-badge ok">99.8%</span>
+                </button>
+                
+                <button class="nav-item" data-target="gis">
+                    <i class="fa-solid fa-map-location-dot nav-icon"></i>
+                    <span class="nav-label">Web-GIS Operasi SAR</span>
+                    <span class="nav-badge gps">GPS</span>
+                </button>
+                
+                <button class="nav-item" data-target="sop">
+                    <i class="fa-solid fa-book-bookmark nav-icon"></i>
+                    <span class="nav-label">Buku Saku Digital SOP</span>
+                </button>
+
+                <button class="nav-item" data-target="presentation">
+                    <i class="fa-solid fa-person-chalkboard nav-icon text-orange"></i>
+                    <span class="nav-label">Presentasi &amp; Laporan</span>
+                    <span class="nav-badge special">Bab 6</span>
+                </button>
+            </nav>
+
+            <!-- Quick Footer Box -->
+            <div class="sidebar-footer-box">
+                <div class="footer-box-title"><i class="fa-solid fa-tower-broadcast"></i> Frekuensi Siaga</div>
+                <div class="footer-box-data">VHF: <b>156.800 MHz (Ch 16)</b></div>
+                <div class="footer-box-data">HF: <b>8195 kHz (SSB)</b></div>
+                <div class="footer-box-credit">&copy; 2026 Proyek Magang TI Basarnas Cilacap</div>
+            </div>
+        </aside>
+
+        <!-- CONTENT VIEW PORT -->
+        <main class="content-viewport">
+            
+            <!-- MODUL 1: DASHBOARD OVERVIEW -->
+            <section id="view-dashboard" class="module-view active">
+                <div class="view-header flex-between">
+                    <div>
+                        <h2><i class="fa-solid fa-chart-line text-orange"></i> Pusat Pemantauan &amp; Statistik TI</h2>
+                        <p>Ringkasan real-time infrastruktur jaringan, pelayanan helpdesk, dan kesiapan komunikasi Kantor SAR Cilacap.</p>
+                    </div>
+                    <div class="action-buttons-group">
+                        <button class="btn-secondary" id="btn-dash-export-summary"><i class="fa-solid fa-file-export text-orange"></i> Ekspor Rekap Eksekutif (CSV)</button>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card glass-card">
+                        <div class="kpi-icon orange"><i class="fa-solid fa-desktop"></i></div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">Total Aset Terdaftar</div>
+                            <div class="kpi-value" id="dash-stat-assets">0</div>
+                            <div class="kpi-sub"><i class="fa-solid fa-check text-green"></i> 100% Terapik Digital</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card glass-card">
+                        <div class="kpi-icon red"><i class="fa-solid fa-ticket-simple"></i></div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">Tiket Helpdesk Aktif</div>
+                            <div class="kpi-value" id="dash-stat-tickets">0</div>
+                            <div class="kpi-sub text-orange">Dari total laporan masuk</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card glass-card">
+                        <div class="kpi-icon green"><i class="fa-solid fa-server"></i></div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">Kesehatan Jaringan (NMS)</div>
+                            <div class="kpi-value" id="dash-stat-network">99.8%</div>
+                            <div class="kpi-sub text-green">Router &amp; Server Normal</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card glass-card">
+                        <div class="kpi-icon cyan"><i class="fa-solid fa-tower-cell"></i></div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">Dukungan Ops SAR Aktif</div>
+                            <div class="kpi-value" id="dash-stat-ops">1</div>
+                            <div class="kpi-sub text-orange">Simulasi Pantai Selatan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Area -->
+                <div class="charts-grid">
+                    <div class="chart-box glass-card">
+                        <div class="box-head">
+                            <h3><i class="fa-solid fa-wave-square text-orange"></i> Trafik Bandwidth Jaringan (Real-Time Simulator)</h3>
+                            <span class="tag-badge orange">Gateway 192.168.10.1</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="trafficChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-box glass-card">
+                        <div class="box-head">
+                            <h3><i class="fa-solid fa-chart-pie text-orange"></i> Distribusi Aset TI per Divisi</h3>
+                            <span class="tag-badge green">Bulan ke-1 &amp; 6</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="assetChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Status Tables -->
+                <div class="quick-tables-grid">
+                    <div class="table-card glass-card">
+                        <div class="box-head">
+                            <h3><i class="fa-solid fa-satellite-dish text-orange"></i> Status Koneksi Posko SAR &amp; Kapal (RoIP/VPN)</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table compact">
+                                <thead>
+                                    <tr>
+                                        <th>Posko / Unit</th>
+                                        <th>Konektivitas</th>
+                                        <th>Kekuatan Sinyal</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><b>Command Center Cilacap</b></td>
+                                        <td>Fiber LAN / RoIP</td>
+                                        <td><div class="prog-bar"><div class="prog-fill green" style="width:99%"></div></div> 99%</td>
+                                        <td><span class="pill-green"><i class="fa-solid fa-circle-check"></i> ONLINE</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Pos SAR Majenang</b></td>
+                                        <td>VPN L2TP + Repeater</td>
+                                        <td><div class="prog-bar"><div class="prog-fill green" style="width:88%"></div></div> 88%</td>
+                                        <td><span class="pill-green"><i class="fa-solid fa-circle-check"></i> ONLINE</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Pos SAR Kebumen</b></td>
+                                        <td>VPN PPTP + Mobile Radio</td>
+                                        <td><div class="prog-bar"><div class="prog-fill green" style="width:91%"></div></div> 91%</td>
+                                        <td><span class="pill-green"><i class="fa-solid fa-circle-check"></i> ONLINE</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>KN SAR Setyaki 224</b></td>
+                                        <td>Marine SSB &amp; Cellular Router</td>
+                                        <td><div class="prog-bar"><div class="prog-fill cyan" style="width:95%"></div></div> 95%</td>
+                                        <td><span class="pill-cyan"><i class="fa-solid fa-ship"></i> SIAGA LAUT</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODUL 2: E-ASSET (INVENTARIS TI DIGITAL) -->
+            <section id="view-assets" class="module-view">
+                <div class="view-header flex-between">
+                    <div>
+                        <h2><i class="fa-solid fa-boxes-stacked text-orange"></i> E-Asset: Sistem Inventaris Digital Perangkat TI</h2>
+                        <p>Pendataan aset kantor, pemeliharaan hardware/software, serta ekspor tag label QR Code &amp; Laporan (Materi Bulan ke-1 &amp; ke-6).</p>
+                    </div>
+                    <div class="action-buttons-group">
+                        <button class="btn-secondary" id="btn-export-csv-assets"><i class="fa-solid fa-file-csv text-green"></i> Ekspor CSV / Excel</button>
+                        <button class="btn-secondary" id="btn-show-print-report"><i class="fa-solid fa-print text-orange"></i> Cetak Laporan Resmi</button>
+                        <button class="btn-primary" id="btn-show-add-asset"><i class="fa-solid fa-plus"></i> Tambah Aset Baru</button>
+                    </div>
+                </div>
+
+                <!-- Asset Toolbar -->
+                <div class="toolbar glass-card">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="search-asset" placeholder="Cari nama barang, merk, atau lokasi ruangan...">
+                    </div>
+                    <div class="filter-controls">
+                        <label for="filter-asset-cat" style="font-weight:700; font-size:14px; margin-right:8px;">Kategori:</label>
+                        <select id="filter-asset-cat" class="custom-select">
+                            <option value="ALL">Semua Kategori (10)</option>
+                            <option value="Server & Jaringan">Server &amp; Jaringan</option>
+                            <option value="Komunikasi & Radio">Komunikasi &amp; Radio</option>
+                            <option value="Command Center & GIS">Command Center &amp; GIS</option>
+                            <option value="Perkantoran">Perkantoran</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Assets Table -->
+                <div class="table-card glass-card">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID Aset</th>
+                                    <th>Nama &amp; Merk Perangkat</th>
+                                    <th>Kategori</th>
+                                    <th>Lokasi Ruangan / Unit</th>
+                                    <th>Alamat IP / Koneksi</th>
+                                    <th>Status Kondisi</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="asset-table-body">
+                                <!-- Dynamic populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODUL 3: HELPDESK & TICKETING TI -->
+            <section id="view-helpdesk" class="module-view">
+                <div class="view-header flex-between">
+                    <div>
+                        <h2><i class="fa-solid fa-headset text-orange"></i> Layanan Helpdesk &amp; Penanganan Masalah TI</h2>
+                        <p>Pelaporan dan rekam jejak troubleshooting perangkat keras, jaringan LAN/Wi-Fi, dan aplikasi perkantoran (Materi Bulan ke-2).</p>
+                    </div>
+                    <div class="action-buttons-group">
+                        <button class="btn-secondary" id="btn-export-csv-tickets"><i class="fa-solid fa-file-csv text-green"></i> Ekspor Log Tiket (CSV)</button>
+                        <button class="btn-primary cyan" id="btn-show-add-ticket"><i class="fa-solid fa-bullhorn"></i> Buat Tiket Gangguan</button>
+                    </div>
+                </div>
+
+                <!-- Ticket Filters -->
+                <div class="tab-pills-container">
+                    <button class="filter-pill active" data-filter="ALL">Semua Tiket (<span id="count-tkt-all">0</span>)</button>
+                    <button class="filter-pill" data-filter="Baru">Baru / Pending (<span id="count-tkt-baru">0</span>)</button>
+                    <button class="filter-pill" data-filter="Proses">Sedang Diproses (<span id="count-tkt-proses">0</span>)</button>
+                    <button class="filter-pill" data-filter="Selesai">Selesai / Resolved (<span id="count-tkt-selesai">0</span>)</button>
+                </div>
+
+                <!-- Ticket Grid -->
+                <div class="tickets-grid" id="ticket-list-container">
+                    <!-- Dynamic populated by JS -->
+                </div>
+            </section>
+
+            <!-- MODUL 4: NMS & TOPOLOGI JARINGAN -->
+            <section id="view-nms" class="module-view">
+                <div class="view-header">
+                    <h2><i class="fa-solid fa-network-wired text-orange"></i> Administrasi &amp; Monitoring Jaringan Komputer (NMS)</h2>
+                    <p>Pemantauan koneksi LAN/Wi-Fi, latensi ping gateway MikroTik, dan arsitektur topologi kantor secara live (Materi Bulan ke-3 &amp; ke-4).</p>
+                </div>
+
+                <!-- NMS Stats Grid -->
+                <div class="nms-telemetry-grid" id="nms-nodes-grid">
+                    <!-- Dynamic populated by JS with live simulated ping -->
+                </div>
+
+                <!-- Interactive Network Topology Graphic -->
+                <div class="topology-container glass-card">
+                    <div class="box-head">
+                        <h3><i class="fa-solid fa-sitemap text-orange"></i> Topologi Jaringan Terpadu Basarnas Cilacap</h3>
+                        <span class="tag-badge green"><i class="fa-solid fa-shield-halved"></i> Firewall MikroTik Protected</span>
+                    </div>
+                    <div class="topology-diagram">
+                        <div class="topo-layer internet">
+                            <div class="topo-node cloud">
+                                <i class="fa-solid fa-cloud"></i>
+                                <span>ISP Indihome / Fiber 200Mbps</span>
+                            </div>
+                        </div>
+                        <div class="topo-line vertical"></div>
+                        <div class="topo-layer gateway">
+                            <div class="topo-node router" title="192.168.10.1 - MikroTik CCR1036">
+                                <i class="fa-solid fa-server"></i>
+                                <span>Router MikroTik (Gateway)</span>
+                                <small class="ip">192.168.10.1</small>
+                            </div>
+                        </div>
+                        <div class="topo-line vertical"></div>
+                        <div class="topo-layer switch">
+                            <div class="topo-node core-switch">
+                                <i class="fa-solid fa-bars-progress"></i>
+                                <span>Core Switch Cisco Catalyst 2960</span>
+                                <small class="ip">192.168.10.5 (VLAN Trunk)</small>
+                            </div>
+                        </div>
+                        <div class="topo-branches">
+                            <div class="branch">
+                                <div class="topo-line vertical-branch"></div>
+                                <div class="topo-node server">
+                                    <i class="fa-solid fa-hard-drive"></i>
+                                    <span>Server AD &amp; Storage</span>
+                                    <small>192.168.10.10 &amp; .15</small>
+                                </div>
+                            </div>
+                            <div class="branch">
+                                <div class="topo-line vertical-branch"></div>
+                                <div class="topo-node cc">
+                                    <i class="fa-solid fa-video"></i>
+                                    <span>Command Center &amp; VCF</span>
+                                    <small>VLAN 30 (QoS Prioritas)</small>
+                                </div>
+                            </div>
+                            <div class="branch">
+                                <div class="topo-line vertical-branch"></div>
+                                <div class="topo-node wifi">
+                                    <i class="fa-solid fa-wifi"></i>
+                                    <span>Access Points Wi-Fi 6</span>
+                                    <small>VLAN 10 &amp; 15</small>
+                                </div>
+                            </div>
+                            <div class="branch">
+                                <div class="topo-line vertical-branch"></div>
+                                <div class="topo-node roip">
+                                    <i class="fa-solid fa-tower-broadcast"></i>
+                                    <span>Gateway RoIP &amp; VPN Posko</span>
+                                    <small>192.168.20.1 (Radio IP)</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODUL 5: WEB-GIS DUKUNGAN OPERASI SAR -->
+            <section id="view-gis" class="module-view">
+                <div class="view-header">
+                    <h2><i class="fa-solid fa-map-location-dot text-orange"></i> Web-GIS &amp; Dukungan TI Operasi SAR</h2>
+                    <p>Pemetaan koordinat Pos SAR (Cilacap, Majenang, Kebumen), posisi kapal KN SAR Setyaki, dan jangkauan repeater portable (Materi Bulan ke-5).</p>
+                </div>
+
+                <div class="gis-layout">
+                    <!-- GIS Sidebar Panel -->
+                    <div class="gis-sidebar glass-card">
+                        <h3><i class="fa-solid fa-layer-group text-orange"></i> Kontrol Lapisan Peta</h3>
+                        <div class="layer-toggles">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked id="layer-hq" class="layer-toggle" data-layer="HQ">
+                                <span class="checkmark orange"></span> Kantor SAR &amp; Command Center
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked id="layer-pos" class="layer-toggle" data-layer="POS_SAR">
+                                <span class="checkmark green"></span> Pos SAR Darat (Majenang/Kebumen)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked id="layer-ship" class="layer-toggle" data-layer="SHIP">
+                                <span class="checkmark cyan"></span> Kapal KN SAR Setyaki 224
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked id="layer-alert" class="layer-toggle" data-layer="INCIDENT_ALERT">
+                                <span class="checkmark red"></span> Titik Simulasi &amp; Darurat
+                            </label>
+                        </div>
+
+                        <hr class="divider">
+
+                        <h3><i class="fa-solid fa-location-crosshairs text-orange"></i> Lokasi Siaga Cepat</h3>
+                        <ul class="location-list" id="gis-location-list">
+                            <!-- Dynamic populated by JS -->
+                        </ul>
+
+                        <div class="gis-info-box">
+                            <i class="fa-solid fa-circle-info text-orange"></i> Klik pada daftar lokasi atau marker peta untuk melihat detail telemetri &amp; sinyal perangkat.
+                        </div>
+                    </div>
+
+                    <!-- GIS Interactive Map Container -->
+                    <div class="gis-map-wrapper glass-card">
+                        <div id="sar-leaflet-map" style="width: 100%; height: 580px;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODUL 6: BUKU SAKU DIGITAL SOP (KNOWLEDGE BASE) -->
+            <section id="view-sop" class="module-view">
+                <div class="view-header">
+                    <h2><i class="fa-solid fa-book-bookmark text-orange"></i> Buku Saku Digital &amp; SOP Pelayanan TI</h2>
+                    <p>Standard Operating Procedure (SOP) interaktif penanganan jaringan, backup server, dan perakitan repeater di lapangan (Luaran Proyek Akhir).</p>
+                </div>
+
+                <div class="toolbar glass-card">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="search-sop" placeholder="Cari kata kunci SOP (misal: 'Repeater', 'Backup', 'Wi-Fi', 'Video Conference')...">
+                    </div>
+                </div>
+
+                <div class="sops-accordion-list" id="sops-container">
+                    <!-- Dynamic populated by JS -->
+                </div>
+            </section>
+
+            <!-- MODUL 7: PRESENTASI & LAPORAN AKHIR MAGANG -->
+            <section id="view-presentation" class="module-view">
+                <div class="view-header flex-between">
+                    <div>
+                        <h2><i class="fa-solid fa-person-chalkboard text-orange"></i> Presentasi Hasil &amp; Evaluasi Kompetensi Magang</h2>
+                        <p>Slide presentasi interaktif dan draf laporan resmi untuk evaluasi akhir Bulan ke-6 bersama Mentor Bidang TI Basarnas Cilacap.</p>
+                    </div>
+                    <div class="action-buttons-group">
+                        <button class="btn-secondary" id="btn-print-academic-report"><i class="fa-solid fa-print text-orange"></i> Cetak Draf Laporan Magang</button>
+                    </div>
+                </div>
+
+                <!-- SUB-TABS (Slide Deck vs Draf Laporan) -->
+                <div class="tab-pills-container">
+                    <button class="filter-pill active" id="subtab-btn-slides" onclick="switchSubTab('slides')"><i class="fa-solid fa-tv"></i> Interactive Presentation Slide</button>
+                    <button class="filter-pill" id="subtab-btn-report" onclick="switchSubTab('report')"><i class="fa-solid fa-file-lines"></i> Draf Laporan Magang (Babi I - V)</button>
+                </div>
+
+                <!-- SUB-VIEW 1: SLIDE DECK INTERAKTIF -->
+                <div id="subview-slides" class="subview-panel block">
+                    <div class="slide-deck-card glass-card">
+                        <div class="slide-deck-topbar">
+                            <span class="slide-badge"><i class="fa-solid fa-clapperboard"></i> SALINDIA EVALUASI MAGANG TI</span>
+                            <span class="slide-counter" id="slide-number">Slide 1 dari 6</span>
+                        </div>
+
+                        <div class="slide-content-stage" id="slide-stage">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+
+                        <div class="slide-deck-controls">
+                            <button class="btn-secondary" id="btn-prev-slide"><i class="fa-solid fa-arrow-left"></i> Sebelumnya</button>
+                            <div class="slide-progress-dots" id="slide-dots">
+                                <!-- Dots -->
+                            </div>
+                            <button class="btn-primary" id="btn-next-slide">Selanjutnya <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-VIEW 2: DRAF LAPORAN RESMI AKADEMIK -->
+                <div id="subview-report" class="subview-panel hidden">
+                    <div class="academic-report-document glass-card" id="printable-academic-doc">
+                        <div class="doc-header">
+                            <h2>LAPORAN PROYEK AKHIR MAGANG KANCA PERGURUAN TINGGI</h2>
+                            <h3>PENINGKATAN LAYANAN TI MELALUI IMPLEMENTASI PORTAL TI TERPADU &amp; WEB-GIS DI KANTOR PENCARIAN DAN PERTOLONGAN (BASARNAS) KELAS B CILACAP</h3>
+                            <hr class="doc-hr">
+                        </div>
+
+                        <div class="doc-section">
+                            <h4>BAB I - PENDAHULUAN</h4>
+                            <p><b>1.1 Latar Belakang:</b> Kantor Pencarian dan Pertolongan Kelas B Cilacap memiliki tanggung jawab operasi SAR di wilayah daratan maupun perairan pesisir selatan Jawa Tengah. Kecepatan respon kedaruratan sangat bergantung pada stabilitas infrastruktur Teknologi Informasi (TI), mulai dari helpdesk harian, monitoring jaringan kantor, hingga telekomunikasi radio daratan dan kapal patroli KN SAR Setyaki 224.</p>
+                            <p><b>1.2 Tujuan Magang:</b> Menerapkan ilmu teknik informatika dan telekomunikasi dalam mendukung operasional Kantor SAR, melakukan perawatan helpdesk harian, merapikan topologi jaringan, serta mengembangkan proyek inovasi akhir berupa Portal TI Terpadu.</p>
+                        </div>
+
+                        <div class="doc-section">
+                            <h4>BAB II - REALISASI KOMPETENSI BULANAN (SILABUS MAGANG)</h4>
+                            <table class="data-table compact" style="margin-top: 10px;">
+                                <thead>
+                                    <tr><th>Bulan ke-</th><th>Materi &amp; Fokus Pelaksanaan</th><th>Luaran Terukur</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Bulan ke-1</td><td>Orientasi, Budaya K3, &amp; Dasar TI</td><td>Dokumentasi dan instalasi OS, aplikasi perkantoran, &amp; inventaris awal.</td></tr>
+                                    <tr><td>Bulan ke-2</td><td>Perawatan Perangkat &amp; Helpdesk</td><td>Penyelesaian 15+ laporan troubleshooting PC, printer, scanner, &amp; jaringan.</td></tr>
+                                    <tr><td>Bulan ke-3</td><td>Administrasi Jaringan Komputer</td><td>Konfigurasi LAN/Wi-Fi, switch Cisco, IP Address DHCP, &amp; dokumen Topologi.</td></tr>
+                                    <tr><td>Bulan ke-4</td><td>Administrasi Server &amp; Keamanan</td><td>Pengelolaan Windows AD Server, penjadwalan backup otomatis, &amp; audit firewall.</td></tr>
+                                    <tr><td>Bulan ke-5</td><td>Dukungan TI Operasi SAR &amp; VCF</td><td>Pengamanan koneksi Command Center, Radio IP (RoIP), Repeater, &amp; Web-GIS.</td></tr>
+                                    <tr><td>Bulan ke-6</td><td>Proyek Akhir &amp; Evaluasi Kompetensi</td><td><b>Pembangunan Aplikasi Web Portal TI Terpadu &amp; Buku Saku Digital SOP.</b></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="doc-section">
+                            <h4>BAB III - HASIL PROYEK PENINGKATAN LAYANAN TI</h4>
+                            <p>Selama bulan ke-6, peserta magang berhasil merancang dan menduplikasi sistem informasi terintegrasi dengan fitur utama: (1) Dasbor pantauan trafik NMS interaktif, (2) E-Asset berlabel QR Code otomatis, (3) Sistem tiket helpdesk terpadu, serta (4) Peta Web-GIS pemetaan posko SAR Cilacap, Majenang, Kebumen, dan Kapal Patroli.</p>
+                        </div>
+
+                        <div class="doc-section">
+                            <h4>BAB IV - KESIMPULAN &amp; SARAN</h4>
+                            <p><b>Kesimpulan:</b> Proyek Portal TI Terpadu berhasil mengefisienkan waktu pemeliharaan dan audit perangkat dari sebelumnya proses pencatatan manual menjadi serasa digital instan. Telemetri jaringan dan radio pemancar kini dapat dipantau dari satu layar utama di Command Center.</p>
+                            <p><b>Saran:</b> Disarankan agar Kantor SAR Cilacap melanjutkan pengkinian database aset secara berkala dan menyinergikan sensor IoT cuaca langsung ke dalam layer Web-GIS di masa mendatang.</p>
+                        </div>
+
+                        <div class="doc-signatures">
+                            <div class="sig-box">
+                                <p>Menyetujui &amp; Mengevaluasi:<br><b>Mentor / Supervisor Bidang TI</b></p>
+                                <br><br><br>
+                                <p><u>...................................................</u><br>NIP. Basarnas Cilacap</p>
+                            </div>
+                            <div class="sig-box">
+                                <p>Cilacap, Juli 2026<br><b>Peserta Magang TI</b></p>
+                                <br><br><br>
+                                <p><u>...................................................</u><br>NIM. Mahasiswa Magang</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL 1: TAMBAH ASET BARU -->
+    <div id="modal-add-asset" class="modal-overlay">
+        <div class="modal-box glass-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-plus text-orange"></i> Tambah Aset TI Baru</h3>
+                <button class="btn-close-modal" data-close="modal-add-asset">&times;</button>
+            </div>
+            <form id="form-add-asset">
+                <div class="form-group">
+                    <label>Nama &amp; Merk Perangkat:</label>
+                    <input type="text" id="input-asset-name" required placeholder="Contoh: Asus ZenBook Duo 14 (Laptop Siaga)">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Kategori:</label>
+                        <select id="input-asset-cat" required class="custom-select">
+                            <option value="Server & Jaringan">Server &amp; Jaringan</option>
+                            <option value="Komunikasi & Radio">Komunikasi &amp; Radio</option>
+                            <option value="Command Center & GIS">Command Center &amp; GIS</option>
+                            <option value="Perkantoran" selected>Perkantoran</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Alamat IP / Serial / Koneksi:</label>
+                        <input type="text" id="input-asset-ip" placeholder="Contoh: 192.168.15.105 atau SN-8831">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Lokasi Ruangan / Unit Deploy:</label>
+                    <input type="text" id="input-asset-loc" required placeholder="Contoh: Ruang Kepala Kantor (Lantai 2)">
+                </div>
+                <div class="form-group">
+                    <label>Catatan / Fungsi:</label>
+                    <input type="text" id="input-asset-notes" placeholder="Contoh: Perangkat dinas untuk presentasi kedaruratan">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" data-close="modal-add-asset">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan ke Inventaris</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: BUAT TIKET HELPDESK -->
+    <div id="modal-add-ticket" class="modal-overlay">
+        <div class="modal-box glass-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-bullhorn text-orange"></i> Buat Laporan Gangguan TI</h3>
+                <button class="btn-close-modal" data-close="modal-add-ticket">&times;</button>
+            </div>
+            <form id="form-add-ticket">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nama Pelapor:</label>
+                        <input type="text" id="input-tkt-name" required placeholder="Contoh: Bpk. Setyo Hadi">
+                    </div>
+                    <div class="form-group">
+                        <label>Bidang / Unit Kerja:</label>
+                        <input type="text" id="input-tkt-dept" required placeholder="Contoh: Subseksi Sumber Daya / Humas">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Judul Gangguan / Masalah:</label>
+                    <input type="text" id="input-tkt-title" required placeholder="Contoh: Komputer tidak bisa terhubung ke Shared Printer">
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi Kendala:</label>
+                    <textarea id="input-tkt-desc" rows="3" required placeholder="Jelaskan detail kendala yang dialami..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Tingkat Prioritas:</label>
+                    <select id="input-tkt-prio" class="custom-select">
+                        <option value="Rendah">Rendah (Pengecekan rutin)</option>
+                        <option value="Sedang" selected>Sedang (Mengganggu sebagian pekerjaan)</option>
+                        <option value="Tinggi">Tinggi (Mempengaruhi kesiapan Siaga 24 Jam/SAR)</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" data-close="modal-add-ticket">Batal</button>
+                    <button type="submit" class="btn-primary">Kirim Laporan Tiket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: PREVIEW QR CODE ASET -->
+    <div id="modal-qr-view" class="modal-overlay">
+        <div class="modal-box glass-card text-center qr-box">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-qrcode text-orange"></i> Label Inventaris Digital</h3>
+                <button class="btn-close-modal" data-close="modal-qr-view">&times;</button>
+            </div>
+            <div class="qr-preview-content">
+                <div class="sticker-header">BASARNAS CILACAP - ASET TI</div>
+                <div id="qr-img-wrapper">
+                    <img id="qr-image" src="" alt="QR Code" />
+                </div>
+                <h4 id="qr-asset-id" class="code-id">SAR-CLP-SRV-001</h4>
+                <p id="qr-asset-name" class="code-name">HP ProLiant Server</p>
+                <div class="sticker-footer">DILARANG MEMINDAHKAN TANPA IZIN BIDANG TI</div>
+            </div>
+            <div class="modal-actions justify-center">
+                <button class="btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> Cetak Label Stiker</button>
+                <button class="btn-secondary" data-close="modal-qr-view">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: LAPORAN RESMI SIAP CETAK (OFFICIAL AUDIT PRINT VIEW) -->
+    <div id="modal-official-report" class="modal-overlay">
+        <div class="modal-box glass-card report-print-box">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-file-signature text-orange"></i> Pratinjau Laporan Resmi Inventaris TI</h3>
+                <button class="btn-close-modal" data-close="modal-official-report">&times;</button>
+            </div>
+            <div id="printable-report-content" class="printable-sheet">
+                <div class="sheet-kop">
+                    <h3>BADAN NASIONAL PENCARIAN DAN PERTOLONGAN (BASARNAS)</h3>
+                    <h2>KANTOR PENCARIAN DAN PERTOLONGAN KELAS B CILACAP</h2>
+                    <p>Jl. Raya Cilacap - Wangon Km 10, Cilacap, Jawa Tengah &bull; Frek Siaga: VHF Ch 16 (156.800 MHz)</p>
+                    <hr class="kop-line">
+                </div>
+                <div class="sheet-body">
+                    <h4 style="text-align: center; margin: 15px 0; text-decoration: underline;">BERITA ACARA &amp; REKAPITULASI INVENTARISASI PERANGKAT TI KANTOR</h4>
+                    <p>Tanggal Rekapitulasi: <b id="report-print-date">31 Juli 2026</b> &bull; Periode Evaluasi Magang Bulan ke-6</p>
+                    <table class="data-table compact print-table" style="margin-top: 15px;">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Kode Aset</th>
+                                <th>Nama Perangkat</th>
+                                <th>Kategori</th>
+                                <th>Lokasi Deploy</th>
+                                <th>Status Kondisi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="sheet-signatures">
+                    <div class="sig-box">
+                        <p>Mengetahui,<br><b>Kepala Kantor SAR Cilacap</b></p>
+                        <br><br><br>
+                        <p><u>( ............................................ )</u><br>NIP. ....................................</p>
+                    </div>
+                    <div class="sig-box">
+                        <p>Cilacap, Juli 2026<br><b>Petugas / Admin TI Magang</b></p>
+                        <br><br><br>
+                        <p><u>( ............................................ )</u><br>NIM. ....................................</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions justify-center">
+                <button class="btn-primary" onclick="printOfficialDoc()"><i class="fa-solid fa-print"></i> Cetak Dokumen Laporan (PDF / Printer)</button>
+                <button class="btn-secondary" data-close="modal-official-report">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast hidden">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <span id="toast-msg">Operasi berhasil disimpan!</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
