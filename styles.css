@@ -1,4 +1,4 @@
-/* styles.css - Desain Resmi BASARNAS (Ultra-Clean Executive Orange & White Theme) */
+/* styles.css - Desain Resmi BASARNAS (Fixed Sidebar & Ultra-Clean Executive Orange & White Theme) */
 
 :root {
     /* Basarnas Official Orange & White Palette */
@@ -28,8 +28,8 @@
     --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
     
-    --sidebar-width: 290px;
-    --header-height: 84px;
+    --sidebar-width: 315px; /* Diperluas agar nama modul tidak terpotong (tidak ada titik-titik elipsis) */
+    --header-height: 82px;
 }
 
 * {
@@ -38,16 +38,17 @@
     padding: 0;
 }
 
+/* Mengunci scroll pada body utama agar HANYA konten sebelah kanan yang bisa digeser, sidebar tetap diam di tempat */
 body {
     background-color: var(--bg-main);
     color: var(--text-main);
     font-family: var(--font-main);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow: hidden;
+    height: 100vh;
     background-image: 
         radial-gradient(circle at 0% 0%, rgba(255, 102, 0, 0.05) 0%, transparent 40%),
         radial-gradient(circle at 100% 100%, rgba(255, 102, 0, 0.04) 0%, transparent 40%);
-    min-height: 100vh;
 }
 
 /* Scrollbar Custom */
@@ -110,8 +111,8 @@ body {
 }
 
 .brand-badge {
-    width: 52px;
-    height: 52px;
+    width: 50px;
+    height: 50px;
     background: linear-gradient(135deg, var(--orange-primary), #ff4d00);
     border-radius: 14px;
     display: flex;
@@ -122,7 +123,7 @@ body {
 }
 
 .brand-icon {
-    font-size: 28px;
+    font-size: 27px;
     color: var(--white-pure);
     animation: rotateSlow 20s linear infinite;
 }
@@ -142,7 +143,7 @@ body {
 }
 
 .brand-main {
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 800;
     letter-spacing: -0.3px;
     color: var(--text-main);
@@ -150,7 +151,7 @@ body {
 }
 
 .brand-desc {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 500;
     color: var(--text-muted);
 }
@@ -158,7 +159,7 @@ body {
 .header-controls {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
 }
 
 /* Siaga State Button */
@@ -166,7 +167,7 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 9px 20px;
+    padding: 8px 18px;
     border-radius: 30px;
     font-size: 13px;
     font-weight: 700;
@@ -217,11 +218,11 @@ body {
 /* Digital Clock */
 .clock-display {
     font-family: var(--font-mono);
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
     color: var(--orange-primary);
     background: var(--orange-light);
-    padding: 8px 16px;
+    padding: 7px 15px;
     border-radius: 10px;
     border: 1px solid rgba(255, 102, 0, 0.2);
     white-space: nowrap;
@@ -265,21 +266,24 @@ body {
     white-space: nowrap;
 }
 
-/* MAIN LAYOUT */
+/* MAIN LAYOUT - ROCK SOLID DUAL PANEL */
 .app-container {
     display: flex;
-    min-height: calc(100vh - var(--header-height));
+    height: calc(100vh - var(--header-height));
+    overflow: hidden; /* Prevent page-level vertical shift */
 }
 
-/* SIDEBAR - CRISP WHITE & ORANGE HIGHLIGHTS */
+/* SIDEBAR - FIXED & STEADY (TIDAK BERGESER SAAT KONTEN DI-SCROLL) */
 .sidebar {
     width: var(--sidebar-width);
     background: var(--white-pure);
     border-right: 1px solid var(--border-glass);
     display: flex;
     flex-direction: column;
-    padding: 24px 18px;
+    padding: 20px 16px;
     flex-shrink: 0;
+    height: 100%;
+    overflow-y: auto;
 }
 
 .nav-section-label {
@@ -287,7 +291,7 @@ body {
     font-weight: 800;
     color: #94a3b8;
     letter-spacing: 1.5px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     padding-left: 12px;
 }
 
@@ -301,9 +305,9 @@ body {
 .nav-item {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     width: 100%;
-    padding: 13px 16px;
+    padding: 12px 16px;
     background: transparent;
     border: 1px solid transparent;
     border-radius: 12px;
@@ -314,6 +318,7 @@ body {
     text-align: left;
     cursor: pointer;
     transition: all 0.2s ease;
+    white-space: nowrap; /* Pastikan tidak terpotong atau turun baris */
 }
 
 .nav-item:hover {
@@ -346,8 +351,6 @@ body {
 .nav-label {
     flex-grow: 1;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 .nav-badge {
@@ -370,8 +373,9 @@ body {
     background: #f8fafc;
     border: 1px solid #cbd5e1;
     border-radius: 14px;
-    padding: 16px;
-    margin-top: 24px;
+    padding: 14px 16px;
+    margin-top: 20px;
+    flex-shrink: 0;
 }
 .footer-box-title {
     font-size: 13px;
@@ -386,18 +390,19 @@ body {
     margin-bottom: 4px;
 }
 .footer-box-credit {
-    font-size: 11px;
-    color: #94a3b8;
-    margin-top: 12px;
+    font-size: 11.5px;
+    color: #64748b;
+    margin-top: 10px;
     border-top: 1px solid #e2e8f0;
     padding-top: 8px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
-/* CONTENT VIEWPORT & MODULES */
+/* CONTENT VIEWPORT & MODULES - HANYA AREA INI YANG DAPAT DI-SCROLL KE BAWAH */
 .content-viewport {
     flex-grow: 1;
-    padding: 36px 44px;
+    height: 100%;
+    padding: 34px 40px;
     overflow-y: auto;
 }
 
@@ -416,13 +421,13 @@ body {
 }
 
 .view-header {
-    margin-bottom: 28px;
+    margin-bottom: 26px;
 }
 .view-header h2 {
-    font-size: 28px;
+    font-size: 27px;
     font-weight: 800;
     color: var(--text-main);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     letter-spacing: -0.5px;
 }
 .view-header p {
@@ -491,13 +496,13 @@ body {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 22px;
-    margin-bottom: 28px;
+    margin-bottom: 26px;
 }
 .kpi-card {
-    padding: 24px;
+    padding: 22px;
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
     background: var(--white-pure);
     border-left: 5px solid var(--orange-primary);
 }
@@ -505,13 +510,13 @@ body {
     transform: translateY(-3px);
 }
 .kpi-icon {
-    width: 60px;
-    height: 60px;
+    width: 58px;
+    height: 58px;
     border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 26px;
+    font-size: 25px;
     flex-shrink: 0;
 }
 .kpi-icon.orange { background: var(--orange-light); color: var(--orange-primary); }
@@ -546,21 +551,21 @@ body {
 /* CHARTS GRID & BOXES */
 .charts-grid, .quick-tables-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-    gap: 26px;
-    margin-bottom: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 24px;
+    margin-bottom: 26px;
 }
 .chart-box, .table-card {
-    padding: 26px;
+    padding: 24px;
     background: var(--white-pure);
 }
 .box-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     border-bottom: 1.5px solid #f1f5f9;
-    padding-bottom: 14px;
+    padding-bottom: 12px;
 }
 .box-head h3 {
     font-size: 18px;
@@ -569,7 +574,7 @@ body {
 }
 .chart-wrapper {
     position: relative;
-    height: 290px;
+    height: 280px;
     width: 100%;
 }
 
@@ -580,7 +585,7 @@ body {
     padding: 5px 12px;
     border-radius: 20px;
     font-family: var(--font-main);
-    white-space: nowrap; /* PREVENTS WORD WRAPPING IN BADGES! */
+    white-space: nowrap;
     display: inline-block;
     text-align: center;
 }
@@ -588,7 +593,7 @@ body {
 .tag-badge.orange { background: var(--orange-light); color: var(--orange-primary); border: 1px solid var(--orange-primary); }
 .tag-badge.green { background: #d1fae5; color: #047857; border: 1px solid #34d399; }
 
-/* TABLES - CLEAN WHITE EXECUTIVE STYLE WITH ZERO WRAP ISSUE */
+/* TABLES - CLEAN WHITE EXECUTIVE STYLE */
 .table-responsive {
     overflow-x: auto;
 }
@@ -598,7 +603,7 @@ body {
     font-size: 14px;
 }
 .data-table th, .data-table td {
-    padding: 15px 18px;
+    padding: 14px 18px;
     text-align: left;
     border-bottom: 1px solid var(--border-glass);
     vertical-align: middle;
@@ -616,13 +621,12 @@ body {
 .data-table td {
     color: #1e293b;
 }
-/* Mencegah ID maupun Kategori wrap terpotong */
 .data-table td:nth-child(1), .data-table td:nth-child(3), .data-table td:nth-child(5), .data-table td:nth-child(6) {
     white-space: nowrap;
 }
 
 .data-table.compact th, .data-table.compact td {
-    padding: 12px 16px;
+    padding: 11px 16px;
 }
 .data-table tbody tr:hover {
     background: var(--orange-light);
@@ -635,7 +639,7 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    white-space: nowrap; /* STRICT NO WRAP FOR PILLS */
+    white-space: nowrap;
 }
 .pill-green { background: #d1fae5; color: #047857; border: 1px solid #6ee7b7; }
 .pill-orange { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
@@ -662,7 +666,7 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    padding: 18px 24px;
+    padding: 16px 22px;
     margin-bottom: 24px;
     background: var(--white-pure);
     flex-wrap: wrap;
@@ -721,7 +725,7 @@ body {
 .tab-pills-container {
     display: flex;
     gap: 12px;
-    margin-bottom: 26px;
+    margin-bottom: 24px;
     flex-wrap: wrap;
 }
 .filter-pill {
@@ -756,7 +760,7 @@ body {
 .tickets-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: 24px;
+    gap: 22px;
 }
 .ticket-card {
     padding: 24px;
@@ -1093,7 +1097,7 @@ body {
     font-weight: 600;
 }
 
-/* MODUL 7: PRESENTATION DECK & REPORT (HIGH CONTRAST EXECUTIVE ORANGE) */
+/* MODUL 7: PRESENTATION DECK & REPORT */
 .slide-deck-card {
     padding: 36px;
     min-height: 540px;
@@ -1310,17 +1314,21 @@ body {
 }
 
 @media (max-width: 768px) {
-    .app-container { flex-direction: column; }
-    .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-glass); }
+    body { overflow: auto; height: auto; }
+    .app-container { flex-direction: column; height: auto; overflow: visible; }
+    .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border-glass); }
     .header-controls { display: none; }
     .charts-grid, .quick-tables-grid { grid-template-columns: 1fr; }
-    .content-viewport { padding: 22px 18px; }
+    .content-viewport { height: auto; overflow: visible; padding: 22px 18px; }
     .academic-report-document { padding: 28px; }
 }
 
 /* PRINT MEDIA QUERIES */
 @media print {
+    body { overflow: visible !important; height: auto !important; }
+    .app-container, .content-viewport, .module-view { overflow: visible !important; height: auto !important; }
     body * { visibility: hidden; }
+    
     body.printing-qr #modal-qr-view, body.printing-qr #modal-qr-view * { visibility: visible; }
     body.printing-qr #modal-qr-view { position: absolute; left: 0; top: 0; background: #fff; box-shadow: none; width: 100%; }
     
