@@ -3,8 +3,9 @@
 ![Basarnas Official](https://img.shields.io/badge/BASARNAS-Kantor%20SAR%20Cilacap-FF6600?style=for-the-badge&logo=id-indonesia&logoColor=white)
 ![Status Proyek](https://img.shields.io/badge/Status-Siaga_24_Jam_Operasi-10b981?style=for-the-badge)
 ![Tech Stack](https://img.shields.io/badge/Tech_Stack-HTML5%20_%20Vanilla_JS%20_%20Leaflet.js%20_%20Chart.js-0284c7?style=for-the-badge)
+![Developer](https://img.shields.io/badge/Developer-Chris%20Teper%20Ferdiyanto-eb5600?style=for-the-badge)
 
-Aplikasi berbasis web modern (*Single Page Application / SPA*) yang dikembangkan sebagai **Proyek Inovasi Akhir Program Magang Bidang Teknologi Informasi (Bulan ke-6)** di **Kantor Pencarian dan Pertolongan (BASARNAS) Kelas B Cilacap**. 
+Aplikasi berbasis web modern (*Single Page Application / SPA*) yang dikembangkan oleh **Chris Teper Ferdiyanto** sebagai **Proyek Inovasi Akhir Program Magang Bidang Teknologi Informasi (Bulan ke-6)** di **Kantor Pencarian dan Pertolongan (BASARNAS) Kelas B Cilacap**. 
 
 Portal ini mengintegrasikan pemeliharaan perangkat kantor (Helpdesk), inventarisasi berbasis QR Code (E-Asset), pemantauan jaringan komputer & server (*Network Management System / NMS*), pemetaan telemetri operasi SAR (*Web-GIS*), serta pameran hasil evaluasi kompetensi magang ke dalam satu layar interaktif bergaya **Executive Basarnas Orange & White Theme**.
 
@@ -51,6 +52,7 @@ Proyek ini tidak memerlukan proses compile atau dependensi server backend komple
 ---
 
 ## 🏛️ Kredit & Identitas Proyek Magang
+* **Pengembang / Peserta Magang:** **Chris Teper Ferdiyanto**
 * **Instansi Tempat Magang:** Kantor Pencarian dan Pertolongan Kelas B Cilacap (Basarnas)
 * **Alamat Kantor:** Jl. Raya Wangon - Cilacap Km 10, Kabupaten Cilacap, Jawa Tengah
 * **Unit Kerja Magang:** Bidang Teknologi Informasi & Komunikasi Radio
@@ -58,4 +60,4 @@ Proyek ini tidak memerlukan proses compile atau dependensi server backend komple
 * **Tujuan Akhir:** *Proyek Peningkatan Layanan TI (Proyek Inovasi Bulan ke-6)*
 
 ---
-*Dibuat untuk dedikasi kemanusiaan dan keandalan sistem Teknologi Informasi Pertolongan dan Pencarian Nasional - AVIGNAM JAGAT SAMAGRAM.*
+*Dibuat oleh Chris Teper Ferdiyanto untuk dedikasi kemanusiaan dan keandalan sistem Teknologi Informasi Pertolongan dan Pencarian Nasional - AVIGNAM JAGAT SAMAGRAM.*
